@@ -6,6 +6,11 @@ import App from "./app/App";
 import reportWebVitals from "./reportWebVitals";
 import "./css/index.css";
 
+//Material UI import
+import { ThemeProvider } from "@mui/material/styles";
+import theme from "./MaterialTheme";
+import { CssBaseline } from "@mui/material";
+
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement,
 );
@@ -13,7 +18,10 @@ const root = ReactDOM.createRoot(
 root.render(
   <React.StrictMode>
     <Provider store={store}>
-      <App />
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <App />
+      </ThemeProvider>
     </Provider>
   </React.StrictMode>,
 );
