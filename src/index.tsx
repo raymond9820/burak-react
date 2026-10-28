@@ -5,6 +5,7 @@ import { store } from "./app/store";
 import App from "./app/App";
 import reportWebVitals from "./reportWebVitals";
 import "./css/index.css";
+import { BrowserRouter as Router } from "react-router-dom";
 
 //Material UI import
 import { ThemeProvider } from "@mui/material/styles";
@@ -20,7 +21,9 @@ root.render(
     <Provider store={store}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <App />
+        <Router>
+          <App />
+        </Router>
       </ThemeProvider>
     </Provider>
   </React.StrictMode>,
