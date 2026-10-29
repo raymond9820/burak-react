@@ -10,8 +10,10 @@ import {
 } from "@mui/material";
 
 import { Link, Route, Switch } from "react-router-dom";
-import { About } from "./screens/About";
-import { Users } from "./screens/Users";
+import { ProductsPage } from "./screens/productPage";
+import { UserPage } from "./screens/usersPage";
+import { HomePage } from "./screens/homePage";
+import { OrdersPage } from "./screens/ordersPage";
 
 function App() {
   return (
@@ -19,26 +21,33 @@ function App() {
       <nav>
         <ul>
           <li>
-            <Link to="/">Home</Link>
+            <Link to="/">HomePage</Link>
           </li>
           <li>
-            <Link to="/about">About</Link>
+            <Link to="/Products">ProductsPage</Link>
           </li>
           <li>
-            <Link to="/users">Users</Link>
+            <Link to="/orders">OrdersPage</Link>
+          </li>
+          <li>
+            <Link to="/member-page">UserPage</Link>
           </li>
         </ul>
       </nav>
 
       <Switch>
-        <Route path="/about">
-          <About />
+        <Route path="/products">
+          <ProductsPage />
         </Route>
-        <Route path="/users">
-          <Users />
+        <Route path="/orders">
+          <OrdersPage />
         </Route>
+        <Route path="/member-page">
+          <UserPage />
+        </Route>
+
         <Route path="/">
-          <Home />
+          <HomePage />
         </Route>
       </Switch>
     </div>
