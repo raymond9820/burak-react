@@ -9,32 +9,22 @@ import {
   Typography,
 } from "@mui/material";
 
-import { Link, Route, Switch } from "react-router-dom";
+import { Link, Route, Switch, useLocation } from "react-router-dom";
 import { ProductsPage } from "./screens/productPage";
 import { UserPage } from "./screens/usersPage";
 import { HomePage } from "./screens/homePage";
 import { OrdersPage } from "./screens/ordersPage";
+import { OtherNavbar } from "./components/headers/OtherNavber";
+import { HomeNavbar } from "./components/headers/HomeNavber";
+import { Footer } from "./components/footer";
 
 function App() {
-  return (
-    <div>
-      <nav>
-        <ul>
-          <li>
-            <Link to="/">HomePage</Link>
-          </li>
-          <li>
-            <Link to="/Products">ProductsPage</Link>
-          </li>
-          <li>
-            <Link to="/orders">OrdersPage</Link>
-          </li>
-          <li>
-            <Link to="/member-page">UserPage</Link>
-          </li>
-        </ul>
-      </nav>
+  const location = useLocation();
+  console.log("location:", location);
 
+  return (
+    <>
+      {location.pathname === "/" ? <HomeNavbar /> : <OtherNavbar />}
       <Switch>
         <Route path="/products">
           <ProductsPage />
@@ -50,7 +40,8 @@ function App() {
           <HomePage />
         </Route>
       </Switch>
-    </div>
+      <Footer />
+    </>
   );
 }
 function Home() {
