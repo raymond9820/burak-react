@@ -12,9 +12,10 @@ import { ThemeProvider } from "@mui/material/styles";
 import theme from "./MaterialTheme";
 import { CssBaseline } from "@mui/material";
 
+//Real dom
 const container = document.getElementById("root")!;
 const root = createRoot(container);
-
+//React vertula dom
 root.render(
   <React.StrictMode>
     <Provider store={store}>
