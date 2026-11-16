@@ -4,6 +4,8 @@ import { Container } from "@mui/material";
 import ChosenProduct from "./ChosenProduct";
 import { ClassNames } from "@emotion/react";
 import Products from "./Products";
+import "../../../css/products.css";
+
 export default function ProductsPage() {
   const products = useRouteMatch();
   console.log("products:", products);
