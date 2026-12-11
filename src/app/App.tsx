@@ -14,10 +14,12 @@ import OtherNavbar from "./components/headers/OtherNavber";
 import Footer from "./components/footer";
 
 // Styles
+
 import "../css/app.css";
 import "../css/navbar.css";
 import "../css/footer.css";
 import { Container } from "@mui/material";
+import Test from "./Test";
 function App() {
   const location = useLocation();
   console.log("location:", location);
@@ -37,6 +39,9 @@ function App() {
         </Route>
         <Route path="/help">
           <HelpPage />
+        </Route>
+        <Route path="/">
+          <Test />
         </Route>
 
         <Route path="/">
