@@ -8,6 +8,7 @@ export default function HomeNavbar() {
 
   const [count, setCount] = useState<number>(0);
   const [value, setValue] = useState<boolean>(true);
+
   useEffect(() => {
     console.log("comonentDidMount", count); //Data fetching from backend server
     setCount(count + 1);
