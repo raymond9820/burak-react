@@ -6,8 +6,8 @@ import React, { useState, useEffect } from "react";
 export default function HomeNavbar() {
   const authMember = null;
 
-  const [count, setCount] = useState<number>(0);
-  const [value, setValue] = useState<boolean>(true);
+  const [count, setCount] = useState(0);
+  const [value, setValue] = useState({ status: true });
 
   useEffect(() => {
     console.log("comonentDidMount", count); //Data fetching from backend server
@@ -16,7 +16,8 @@ export default function HomeNavbar() {
 
   //Handler
   const buttonHandler = () => {
-    setValue(!value);
+    value.status = !value.status;
+    setValue({ ...value });
   };
 
   return (
