@@ -4,6 +4,7 @@ import { Product } from "./product";
 // REACT APP state types
 export interface AppRootState {
   homePage: HomepageState;
+  productPage: ProductsPageState;
 }
 
 //HOME PAGE
@@ -14,4 +15,10 @@ export interface HomepageState {
 }
 
 //PRODUCT PAGE
+export interface ProductsPageState {
+  restaurant: Member | null;
+  chosenProduct: Product | null;
+  products: Product[];
+}
+
 //ORDER PAGE
